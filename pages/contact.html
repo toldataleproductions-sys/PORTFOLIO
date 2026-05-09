@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — HEMANT PANDYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --domain-accent: var(--film); }
+  </style>
+</head>
+<body class="domain-page contact-page">
+  <div class="paper-texture"></div>
+
+  <div class="site-contact-bar">
+    <a class="btn-retro contact-cta" href="contact.html">contact me</a>
+    <span class="contact-email">
+      <a href="mailto:toldataleproductions@gmail.com">toldataleproductions@gmail.com</a>
+    </span>
+    <span class="social-divider"></span>
+    <a href="https://www.behance.net/sci-fihemant" class="social-link behance" target="_blank" rel="noopener" aria-label="Behance">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.7zm-7.719-4h4.908c-.07-1.766-1.309-2.402-2.438-2.402-1.27 0-2.303.705-2.47 2.402zm-9.598 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.264 8.061zm-3.22-9.018h3.53c2.304 0 2.316-3.588-.061-3.588H3.19v3.588zm0 5.138h3.304c2.836 0 2.825-4.219.034-4.219H3.19v4.219z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/toldatale/" class="social-link instagram" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+  </div>
+
+  <nav class="domain-nav">
+    <a href="../index.html" class="domain-nav-back">← back</a>
+    <span class="domain-nav-title">HEMANT PANDYA — <span>Contact</span></span>
+    <span style="width:60px"></span>
+  </nav>
+
+  <header class="domain-header">
+    <div class="domain-header-eyebrow">✎ contact</div>
+    <h1>Let’s make<br><em>something together.</em></h1>
+    <p class="domain-header-desc">
+      Answer a few questions and I’ll send you a Google Meet booking link, availability, and a project plan.
+    </p>
+  </header>
+
+  <main class="contact-main">
+    <div class="contact-panel">
+      <form id="contactForm" class="contact-form">
+        <div class="contact-grid">
+          <label class="form-field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your full name" required>
+          </label>
+
+          <div class="form-field radio-group">
+            <span>Client type</span>
+            <label class="radio-option">
+              <input type="radio" name="clientType" value="individual" checked>
+              <span>Individual</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="clientType" value="business">
+              <span>Business</span>
+            </label>
+          </div>
+
+          <label class="form-field business-row hidden" id="businessNameRow">
+            <span>Business name</span>
+            <input type="text" name="businessName" placeholder="Company / brand name">
+          </label>
+
+          <label class="form-field">
+            <span>Service requested</span>
+            <select name="service" required>
+              <option value="">Choose a service</option>
+              <option value="Video editing">Video editing</option>
+              <option value="Graphic designing">Graphic designing</option>
+              <option value="Creative direction">Creative direction</option>
+              <option value="Filmmaking">Filmmaking</option>
+            </select>
+          </label>
+
+          <label class="form-field">
+            <span>Preferred meeting date + time</span>
+            <input type="datetime-local" name="meetingDateTime" required>
+          </label>
+
+          <label class="form-field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+
+          <label class="form-field">
+            <span>Phone</span>
+            <input type="tel" name="phone" placeholder="+123 456 7890" required>
+          </label>
+
+          <label class="form-field full-width">
+            <span>Message</span>
+            <textarea name="message" placeholder="Tell me about the project, timeline, or any details." rows="6"></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-retro" type="submit">send inquiry</button>
+          <p class="contact-fallback">
+            Prefer email? <a href="mailto:toldataleproductions@gmail.com">toldataleproductions@gmail.com</a>
+          </p>
+        </div>
+
+        <div id="formMessage" class="form-message" role="status"></div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/domain.js"></script>
+  <script src="../js/contact.js"></script>
+  <script src="../js/background.js"></script>
+</body>
+</html>

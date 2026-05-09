@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorial Debut — HEMANT PANDYA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@400;600;700&family=DM+Serif+Display:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --domain-accent: var(--film); }
+
+    /* Film page gets a special hero treatment */
+    .film-hero-video {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      aspect-ratio: 16/9;
+      background: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--film);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .film-hero-video iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .film-hero-video .yt-placeholder {
+      background: var(--ink);
+    }
+
+    .film-hero-video .yt-icon {
+      font-size: 40px;
+    }
+
+    .film-hero-video .yt-label {
+      font-size: 16px;
+      color: var(--sand);
+    }
+
+    .film-credits {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .credit-item {
+      border-top: 2px solid var(--film);
+      padding-top: 10px;
+    }
+
+    .credit-role {
+      font-family: var(--font-scrawl);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--film);
+      margin-bottom: 4px;
+    }
+
+    .credit-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .film-synopsis {
+      max-width: 620px;
+      margin: 0 auto 40px;
+      padding: 0 40px;
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body class="domain-page">
+  <div class="paper-texture"></div>
+
+  <div class="site-contact-bar">
+    <a class="btn-retro contact-cta" href="contact.html">contact me</a>
+    <span class="contact-email">
+      <a href="mailto:toldataleproductions@gmail.com">toldataleproductions@gmail.com</a>
+    </span>
+    <span class="social-divider"></span>
+    <a href="https://www.behance.net/sci-fihemant" class="social-link behance" target="_blank" rel="noopener" aria-label="Behance">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.7zm-7.719-4h4.908c-.07-1.766-1.309-2.402-2.438-2.402-1.27 0-2.303.705-2.47 2.402zm-9.598 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.264 8.061zm-3.22-9.018h3.53c2.304 0 2.316-3.588-.061-3.588H3.19v3.588zm0 5.138h3.304c2.836 0 2.825-4.219.034-4.219H3.19v4.219z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/toldatale/" class="social-link instagram" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+  </div>
+
+  <nav class="domain-nav">
+    <a href="../index.html" class="domain-nav-back">← back</a>
+    <span class="domain-nav-title">HEMANT PANDYA — <span>Directorial Debut</span></span>
+    <span style="width:60px"></span>
+  </nav>
+
+  <header class="domain-header">
+    <div class="domain-header-eyebrow">⬡ domain 04</div>
+    <h1>Directed.<br><em>First time.</em></h1>
+    <p class="domain-header-desc">
+        An award-winning short film. The whole thing — concept, direction, cut.
+  <section class="skill-tool-section">
+    <div class="skill-tool-grid">
+      <div>
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-card-grid">
+          <div class="skill-card tool-card">
+            <div class="skill-visual">
+              <img class="skill-logo" src="../images/setalight.png" alt="set.a.light3d logo">
+            </div>
+            <div class="skill-name">set.a.light3d</div>
+          </div>
+          <div class="skill-card tool-card">
+            <div class="skill-visual">
+              <img class="skill-logo" src="../images/scenarist.png" alt="Scenarist logo">
+            </div>
+            <div class="skill-name">Scenarist</div>
+          </div>
+          <div class="skill-card tool-card">
+            <div class="skill-visual">
+              <img class="skill-logo" src="https://cdn.simpleicons.org/davinciresolve/ffffff" alt="DaVinci Resolve logo">
+            </div>
+            <div class="skill-name">DaVinci Resolve</div>
+          </div>
+          <div class="skill-card tool-card">
+            <div class="skill-visual">
+              <img class="skill-logo" src="https://img.icons8.com/?size=100&id=2C5I8WrNL5RV&format=png&color=FFFFFF" alt="Voicemeeter Banana logo">
+            </div>
+            <div class="skill-name">Voicemeeter Banana</div>
+          </div>
+          <div class="skill-card tool-card">
+            <div class="skill-visual">
+              <img class="skill-logo" src="https://cdn.simpleicons.org/audacity/ffffff" alt="Audacity logo">
+            </div>
+            <div class="skill-name">Audacity</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Skills</div>
+        <div class="skill-card-grid">
+          <div class="skill-card skill-animation skill-screenwriting">
+            <div class="skill-visual"></div>
+            <div class="skill-name">Screenwriting</div>
+          </div>
+          <div class="skill-card skill-animation skill-structure">
+            <div class="skill-visual">
+              <svg width="100%" height="100%" viewBox="0 0 200 96" role="img" xmlns="http://www.w3.org/2000/svg">
+                <polyline id="story-path" points="18,72 58,50 98,62 138,34 178,42" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                <circle id="dot-1" cx="18" cy="72" r="5" fill="white" opacity="0.95"/>
+                <circle id="dot-2" cx="58" cy="50" r="5" fill="white" opacity="0.95"/>
+                <circle id="dot-3" cx="98" cy="62" r="5" fill="white" opacity="0.95"/>
+                <circle id="dot-4" cx="138" cy="34" r="5" fill="white" opacity="0.95"/>
+                <circle id="dot-5" cx="178" cy="42" r="5" fill="white" opacity="0.95"/>
+                <animate xlink:href="#story-path" attributeName="points" dur="4s" values="18,72 58,50 98,62 138,34 178,42; 18,60 58,44 98,68 138,40 178,50; 18,66 58,52 98,58 138,28 178,38; 18,72 58,50 98,62 138,34 178,42" repeatCount="indefinite"/>
+                <animate xlink:href="#dot-1" attributeName="cy" dur="4s" values="72;60;66;72" repeatCount="indefinite"/>
+                <animate xlink:href="#dot-2" attributeName="cy" dur="4s" values="50;44;52;50" repeatCount="indefinite"/>
+                <animate xlink:href="#dot-3" attributeName="cy" dur="4s" values="62;68;58;62" repeatCount="indefinite"/>
+                <animate xlink:href="#dot-4" attributeName="cy" dur="4s" values="34;40;28;34" repeatCount="indefinite"/>
+                <animate xlink:href="#dot-5" attributeName="cy" dur="4s" values="42;50;38;42" repeatCount="indefinite"/>
+              </svg>
+            </div>
+            <div class="skill-name">Story structure</div>
+          </div>
+          <div class="skill-card skill-animation skill-worldbuilding">
+            <div class="skill-visual">
+              <span class="world-block block-1"></span>
+              <span class="world-block block-2"></span>
+              <span class="world-block block-3"></span>
+              <span class="world-block block-4"></span>
+              <span class="world-block block-5"></span>
+              <span class="world-block block-6"></span>
+              <span class="world-block block-7"></span>
+              <span class="street-light light-1"></span>
+              <span class="street-light light-2"></span>
+            </div>
+            <div class="skill-name">World building</div>
+          </div>
+          <div class="skill-card skill-animation skill-cinematography">
+            <div class="skill-visual">
+              <svg width="100%" height="100%" viewBox="0 0 400 400" role="img" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="cinema-blur" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="22"/>
+                  </filter>
+                </defs>
+                <circle cx="200" cy="200" r="180" fill="none" stroke="white" stroke-width="6" opacity="0.9"/>
+                <circle cx="145" cy="155" r="55" fill="white" filter="url(#cinema-blur)" opacity="0.7">
+                  <animate attributeName="cx" dur="4s" values="145;190;210;175;145" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite"/>
+                  <animate attributeName="cy" dur="4s" values="155;170;195;175;155" keyTimes="0;0.25;0.5;0.75;1" repeatCount="indefinite"/>
+                </circle>
+              </svg>
+            </div>
+            <div class="skill-name">Cinematography</div>
+          </div>
+          <div class="skill-card skill-animation skill-pacing">
+            <div class="skill-visual">
+              <svg width="100%" height="100%" viewBox="0 0 200 96" role="img" xmlns="http://www.w3.org/2000/svg">
+                <path id="pace-curve" d="M20 70 C60 24, 140 24, 180 70" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3"/>
+                <path d="M20 70 C60 34, 140 34, 180 70" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.5"/>
+                <g fill="white" opacity="0.95">
+                  <rect id="pace-bar-1" x="38" y="54" width="10" height="18" rx="4"/>
+                  <rect id="pace-bar-2" x="68" y="46" width="10" height="26" rx="4"/>
+                  <rect id="pace-bar-3" x="98" y="50" width="10" height="22" rx="4"/>
+                  <rect id="pace-bar-4" x="128" y="38" width="10" height="34" rx="4"/>
+                  <rect id="pace-bar-5" x="158" y="42" width="10" height="30" rx="4"/>
+                </g>
+                <circle id="pace-head" cx="20" cy="70" r="5" fill="white" opacity="0.95"/>
+                <animateMotion xlink:href="#pace-head" dur="3.2s" repeatCount="indefinite" rotate="0">
+                  <mpath xlink:href="#pace-curve"/>
+                </animateMotion>
+                <animate xlink:href="#pace-bar-1" attributeName="y" dur="2.8s" values="54;44;50;54" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-1" attributeName="height" dur="2.8s" values="18;28;22;18" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-2" attributeName="y" dur="3.2s" values="46;54;48;46" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-2" attributeName="height" dur="3.2s" values="26;18;24;26" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-3" attributeName="y" dur="3.0s" values="50;40;46;50" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-3" attributeName="height" dur="3.0s" values="22;32;26;22" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-4" attributeName="y" dur="3.4s" values="38;30;36;38" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-4" attributeName="height" dur="3.4s" values="34;42;38;34" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-5" attributeName="y" dur="2.9s" values="42;34;40;42" repeatCount="indefinite"/>
+                <animate xlink:href="#pace-bar-5" attributeName="height" dur="2.9s" values="30;38;34;30" repeatCount="indefinite"/>
+              </svg>
+            </div>
+            <div class="skill-name">Pacing</div>
+          </div>
+          <div class="skill-card skill-animation skill-composition">
+            <div class="skill-visual">
+              <span class="comp-block comp-block-1"></span>
+              <span class="comp-block comp-block-2"></span>
+            </div>
+            <div class="skill-name">Composition</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM: full-width hero video -->
+  <div style="padding: 0 40px 30px; max-width: 900px; margin: 0 auto;">
+    <div class="film-hero-video">
+      <!-- Swap PASTE_VIDEO_ID with your short film's YouTube ID -->
+      <div class="yt-placeholder" id="filmPlaceholder">
+        <span class="yt-icon" style="color:var(--sand)">▶</span>
+        <span class="yt-label" style="color:var(--sand-dark)">Watch — Film Title Here</span>
+      </div>
+      <iframe id="filmEmbed"
+        data-src="https://drive.google.com/file/d/1gmQ2jKjK8OqpRJXJjaJZCm92ZiZPOej6/preview"
+        frameborder="0" allowfullscreen allow="autoplay; encrypted-media; fullscreen"
+        style="display:none"></iframe>
+    </div>
+    <button class="btn-retro" style="--accent: var(--film); margin-top: 16px" onclick="playFilm()">
+      ▶ Watch the film
+    </button>
+  </div>
+
+  <!-- Synopsis -->
+  <p class="film-synopsis">
+    A student finds himself in a very important college admission interview, but he has to pee, what should he do?
+  </p>
+
+  <!-- Credits -->
+  <div class="film-credits">
+    <div class="credit-item">
+      <div class="credit-role">Directed · Written · Edited · Cinematography · Sound</div>
+      <div class="credit-name">HEMANT PANDYA</div>
+    </div>
+    <div class="credit-item">
+      <div class="credit-role">Year</div>
+      <div class="credit-name">2025</div>
+    </div>
+  </div>
+
+  <!-- BTS / extras as scatter moodboard -->
+  <section class="curated-section">
+    <div class="section-label">Behind the scenes</div>
+    <div class="curated-grid">
+
+      <div class="work-card">
+        <div class="work-card-media" style="background:var(--sand-dark); position:relative">
+          <iframe src="https://drive.google.com/file/d/160K6DXaqENoHAfFcTnI-biwE5-4JSawB/preview" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;height:100%;border:none"></iframe>
+        </div>
+        <div class="work-card-info">
+          <div class="work-card-title">On Set</div>
+          <div class="work-card-meta">production · BTS</div>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-media" style="background:var(--sand-dark); position:relative">
+          <img src="../images/win.jpeg" alt="The trophy from the award-winning short film" title="The trophy" style="width:100%;height:100%;object-fit:cover">
+          <div class="card-caption">
+            <span style="font-family:var(--font-scrawl);font-size:12px;color:var(--ink-faded);background:rgba(0,0,0,0.35);padding:4px 8px;border-radius:4px;">The trophy</span>
+          </div>
+        </div>
+        <div class="work-card-info">
+          <div class="work-card-title">The trophy</div>
+          <div class="work-card-meta">production · BTS · award-winning short film</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="see-all-divider">
+    <button class="btn-retro" id="toggleAll" onclick="showAll()" style="--accent: var(--film)">
+      see all BTS →
+    </button>
+  </div>
+
+  <section class="everything-section" id="everythingSection">
+    <div class="section-label">Everything</div>
+    <div class="moodboard" id="moodboard">
+
+      <div class="scatter-item" data-w="240" data-h="180">
+        <div class="yt-placeholder" style="height:100%">
+          <span style="font-family:var(--font-scrawl);font-size:12px;color:var(--ink-faded)">Set photo</span>
+        </div>
+      </div>
+
+      <div class="scatter-item" data-w="200" data-h="260">
+        <div class="yt-placeholder" style="height:100%">
+          <span style="font-family:var(--font-scrawl);font-size:12px;color:var(--ink-faded)">Storyboard</span>
+        </div>
+      </div>
+
+      <div class="scatter-item" data-w="260" data-h="170">
+        <div class="yt-placeholder" style="height:100%">
+          <span style="font-family:var(--font-scrawl);font-size:12px;color:var(--ink-faded)">Frame grab</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="../js/domain.js"></script>
+  <script>
+    function playFilm() {
+      const embed = document.getElementById('filmEmbed');
+      const placeholder = document.getElementById('filmPlaceholder');
+      const src = embed.dataset.src;
+      if (src) {
+        embed.src = src;
+        embed.style.display = 'block';
+        placeholder.style.display = 'none';
+      }
+    }
+  </script>
+  <script src="../js/background.js"></script>
+</body>
+</html>
