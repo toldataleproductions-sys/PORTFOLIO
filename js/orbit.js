@@ -1,80 +1,92 @@
 /* orbit.js — vertical Ferris-wheel orbit
-   cosθ = depth: +1 → front/right (large, opaque)
-                 -1 → back/left  (small, ghosted, passes behind photo)
-   sinθ = vertical position on the oval
-   The ring forms a tall oval frame; hero name floats in its hollow center. */
+   PERF: 30fps cap, page-visibility pause, will-change GPU hints, no iframes on mobile */
 
 (function () {
+  const isMobile = window.innerWidth < 768 || ('ontouchstart' in window);
+
   const items = Array.from(document.querySelectorAll('.orbit-media'));
   const N     = items.length;
-  const SPEED = 0.000088;            // rad/ms → ~71 s per lap (cinematic)
-  const STEP  = (2 * Math.PI) / N;  // even spacing
+  const SPEED = 0.000088;           // rad/ms → ~71 s per lap (cinematic)
+  const STEP  = (2 * Math.PI) / N;
 
   let W, H, OX, OY, RX, RY;
 
   function resize() {
     W  = window.innerWidth;
     H  = window.innerHeight;
-    OX = W * 0.50;    // moved orbit centre X even more to the left (dead center)
-    OY = H * 0.500;   // orbit centre Y (vertically centred)
-    RX = W * 0.285;   // horizontal semi-axis: back tiles reach ~38% W
-    RY = H * 0.405;   // vertical semi-axis: tiles reach near top/bottom
+    OX = W * 0.50;
+    OY = H * 0.50;
+    if (W < 768) {
+      RX = Math.max(W * 0.45, 180);
+      RY = Math.max(H * 0.45, 250);
+    } else {
+      RX = W * 0.285;
+      RY = H * 0.405;
+    }
   }
   resize();
 
-  /* depth (cosθ) [-1,+1] → visual properties */
-  const toScale   = c => 0.55 + (c + 1) * 0.35;   // 0.55 → 1.25 (larger focus tiles)
-  const toOpacity = c => 0.06 + (c + 1) * 0.47;   // 0.06 → 1.00
-  const toZ       = c => Math.round((c + 1) * 48); // 0 → 96
+  const toScale   = c => (W < 768) ? 0.3 + (c + 1) * 0.15 : 0.55 + (c + 1) * 0.35;
+  const toOpacity = c => (W < 768) ? 0.02 + (c + 1) * 0.15 : 0.06 + (c + 1) * 0.47;
+  const toZ       = c => Math.round((c + 1) * 48);
 
-  /* tiny personality tilt on each card */
   items.forEach(el => {
     el.dataset.rot = ((Math.random() - 0.5) * 6).toFixed(1);
+    // PERF: GPU compositing hint — prevents repaint on every transform
+    el.style.willChange = 'transform, opacity';
     setTimeout(() => el.classList.add('loaded'), 200);
   });
 
-  /* ── YouTube helpers ─────────────────────────────────────── */
+  /* ── YouTube helpers ── */
   function ytSrc(vid, ctrl = false, hq = false) {
-    // Set vq=hd1080 for modal, vq=small for tiles to drastically cut bandwidth
-    const vq = hq ? 'hd1080' : 'small';
-    // autoplay=0 for tiles so they don't blast CPU on load; tick loop will play them smartly
+    const vq   = hq ? 'hd1080' : 'small';
     const auto = hq ? 1 : 0;
     return `https://www.youtube.com/embed/${vid}?autoplay=${auto}&mute=1&loop=1`
          + `&playlist=${vid}&modestbranding=1&rel=0&enablejsapi=1&vq=${vq}&controls=${ctrl ? 1 : 0}`;
   }
 
-  /* wire video orbit items */
+  /* Wire video orbit items — skip loading iframes on mobile (saves ~10 network requests) */
   document.querySelectorAll('.orbit-media[data-type="video"]').forEach(w => {
     const vid = w.dataset.vid;
     const ifr = w.querySelector('.yt-embed');
     const ph  = w.querySelector('.yt-placeholder');
-    if (!ifr || !vid || vid.startsWith('PASTE')) return;
+    if (!vid || vid.startsWith('PASTE')) return;
 
-    ifr.src = ytSrc(vid, false, false);
-    ifr.dataset.playing = "false"; // Track playback state
-
-    ifr.addEventListener('load', () => {
-      ifr.dataset.ready = "true";
-      ifr.style.opacity = '0';
-      setTimeout(() => {
-        ifr.classList.add('active'); ifr.style.opacity = '1';
-        if (ph) ph.style.opacity = '0';
-      }, 5000);
-    }, { once: true });
+    if (isMobile) {
+      // Mobile: show YouTube thumbnail, no iframe
+      if (ph) {
+        ph.style.backgroundImage = `url('https://img.youtube.com/vi/${vid}/mqdefault.jpg')`;
+        ph.style.backgroundSize = 'cover';
+        ph.style.backgroundPosition = 'center';
+      }
+      if (ifr) ifr.remove();
+    } else {
+      if (!ifr) return;
+      ifr.src = ytSrc(vid, false, false);
+      ifr.dataset.playing = 'false';
+      ifr.addEventListener('load', () => {
+        ifr.dataset.ready = 'true';
+        ifr.style.opacity = '0';
+        setTimeout(() => {
+          ifr.classList.add('active');
+          ifr.style.opacity = '1';
+          if (ph) ph.style.opacity = '0';
+        }, 5000);
+      }, { once: true });
+    }
 
     w.addEventListener('click', () => modal('video', vid, w.dataset.vertical === 'true'));
   });
 
-  /* wire image orbit items */
   document.querySelectorAll('.orbit-media[data-type="image"]').forEach(w => {
     const img = w.querySelector('.orbit-img');
     if (!img || !img.src || img.src.endsWith('data:')) return;
     w.addEventListener('click', () => modal('image', img.src));
   });
 
-  /* ── Modal ───────────────────────────────────────────────── */
+  /* ── Modal ── */
   function modal(type, src, vert = false) {
-    const ov  = document.createElement('div');
+    const ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);'
                      + 'display:flex;align-items:center;justify-content:center;cursor:pointer;';
     const box = document.createElement('div');
@@ -85,14 +97,15 @@
 
     if (type === 'video') {
       const f = document.createElement('iframe');
-      f.src = ytSrc(src, true, true); // true = Show controls, true = HQ 1080p
+      f.src = ytSrc(src, true, true);
       f.style.cssText = 'width:100%;height:100%;border:none;';
       f.allow = 'autoplay;encrypted-media;fullscreen';
       f.allowFullscreen = true;
       box.appendChild(f);
     } else {
       const i = document.createElement('img');
-      i.src = src; i.style.cssText = 'width:100%;height:100%;object-fit:contain;';
+      i.src = src;
+      i.style.cssText = 'width:100%;height:100%;object-fit:contain;';
       box.appendChild(i);
     }
     ov.appendChild(box);
@@ -101,49 +114,69 @@
     box.addEventListener('click', e => e.stopPropagation());
   }
 
-  /* ── Animation loop ──────────────────────────────────────── */
-  function tick(ts) {
+  /* ── Animation loop ── */
+  // PERF: Stop all animation when tab is hidden
+  let paused = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      paused = true;
+    } else {
+      paused = false;
+      lastFrameTime = 0;
+      requestAnimationFrame(tick);
+    }
+  });
+
+  // PERF: Cap at 30fps — visually identical to 60fps for slow animation, uses half the CPU
+  const FRAME_MS = 1000 / 30;
+  let lastFrameTime = 0;
+
+  function tick(ts = 0) {
+    if (paused) return;
+    requestAnimationFrame(tick);
+
+    const delta = ts - lastFrameTime;
+    if (delta < FRAME_MS) return;
+    lastFrameTime = ts - (delta % FRAME_MS);
+
     items.forEach((el, i) => {
       const θ = ts * SPEED + i * STEP;
-      const c = Math.cos(θ);   // depth: +1=front/right, -1=back/left
-      const s = Math.sin(θ);   // vertical: +1=bottom, -1=top
+      const c = Math.cos(θ);
+      const s = Math.sin(θ);
 
       const sx = OX + c * RX;
       const sy = OY + s * RY;
 
-      /* centre tile on computed point */
       const fw = el.querySelector('.media-frame')?.offsetWidth  || 190;
       const fh = el.querySelector('.media-frame')?.offsetHeight || 145;
-      const tx = sx - fw / 2;
-      const ty = sy - fh / 2;
 
+      const tx  = sx - fw / 2;
+      const ty  = sy - fh / 2;
       const sc  = toScale(c);
       const rot = parseFloat(el.dataset.rot) || 0;
 
       el.style.transform = `translate(${tx}px,${ty}px) scale(${sc}) rotate(${rot}deg)`;
-      el.style.opacity   = toOpacity(c);
-      el.style.zIndex    = toZ(c);
+      el.style.opacity   = String(toOpacity(c));
+      el.style.zIndex    = String(toZ(c));
 
-      /* ── Smart Depth Playback ── */
-      // Only play the 4-5 videos in the front (depth c > 0.15) to save massive CPU/RAM
-      if (el.dataset.type === 'video') {
+      /* Smart Depth Playback — desktop only */
+      if (!isMobile && el.dataset.type === 'video') {
         const ifr = el.querySelector('.yt-embed');
-        if (ifr && ifr.contentWindow && ifr.dataset.ready === "true") {
+        if (ifr && ifr.contentWindow && ifr.dataset.ready === 'true') {
           const shouldPlay = c > 0.15;
-          const isPlaying = ifr.dataset.playing === "true";
-          
+          const isPlaying  = ifr.dataset.playing === 'true';
           if (shouldPlay && !isPlaying) {
             ifr.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-            ifr.dataset.playing = "true";
+            ifr.dataset.playing = 'true';
           } else if (!shouldPlay && isPlaying) {
             ifr.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-            ifr.dataset.playing = "false";
+            ifr.dataset.playing = 'false';
           }
         }
       }
     });
-    requestAnimationFrame(tick);
   }
+
   requestAnimationFrame(tick);
   window.addEventListener('resize', resize);
 })();

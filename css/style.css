@@ -1650,27 +1650,162 @@ a, button, input, select, textarea, .orbit-media, .scatter-item, .node-inner {
   grid-column: 1 / -1;
 }
 
-/* ── Responsive ── */
+/* ================================================================
+   MOBILE RESPONSIVE — Complete Override
+   ================================================================ */
 @media (max-width: 768px) {
-  .domain-nav     { padding: 12px 20px; }
-  .domain-header  { padding: 40px 20px 30px; }
-  .curated-section,
-  .everything-section { padding: 30px 20px 60px; }
-  .curated-grid   { grid-template-columns: 1fr; }
-  .node           { width: 110px; }
-  .node-text      { font-size: 12px; }
-  .contact-main {
-    padding: 0 20px 60px;
-  }
-  .contact-form .contact-grid {
-    grid-template-columns: 1fr;
-  }
+
+  /* ── GLOBAL: Kill desktop-only chrome ── */
+  #customCursor,
+  #artCanvas,            /* graph paper grid is distracting on mobile */
+  .string-svg,           /* SVG connector lines go off-screen */
+  .photo-hint,           /* "more about me" hint is redundant on mobile */
+  .nameplate-arrow       /* "explore the nodes" label is redundant */
+    { display: none !important; }
+
+  * { cursor: auto !important; }
+
+  /* ── GLOBAL: Contact bar ── */
   .site-contact-bar {
-    position: static;
-    margin: 20px auto;
+    position: static !important;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sand-deep);
   }
+  .contact-email { display: none; } /* Hide long email, keep button + socials */
+
+  /* ── HOME PAGE ─────────────────────────────────────────────── */
+
+  /* Turn body into a scrollable flex column */
+  body.home-page {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 40px;
+  }
+
+  /* Orbit canvas: keep it but pin it, let content scroll over it */
+  body.home-page #orbitStage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* Photo: pull out of fixed positioning */
+  body.home-page .photo-frame {
+    position: relative !important;
+    left: auto !important; top: auto !important;
+    transform: none !important;
+    width: 120px !important; height: 120px !important;
+    margin-top: 30px;
+    z-index: 10;
+    animation: blobMorph 8s ease-in-out infinite; /* keep the cool morph */
+  }
+  body.home-page .photo-frame:hover {
+    transform: scale(1.04) rotate(-1deg) !important;
+  }
+
+  /* Nameplate: pull out of fixed/absolute positioning */
+  body.home-page .hero-nameplate {
+    position: relative !important;
+    left: auto !important; top: auto !important;
+    transform: none !important;
+    width: 90% !important;
+    text-align: center;
+    z-index: 10;
+    margin-top: 16px;
+    pointer-events: auto;
+  }
+  body.home-page .hero-nameplate h1,
+  body.home-page .hero-name { font-size: 2.2rem; }
+
+  /* Domain nav: pull out of fixed inset, become a 2×2 grid */
+  body.home-page .domain-nodes {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: calc(100% - 40px);
+    max-width: 360px;
+    margin-top: 24px;
+    z-index: 10;
+    pointer-events: auto;
+  }
+  body.home-page .node {
+    position: relative !important;
+    left: auto !important; top: auto !important;
+    width: 100% !important;
+  }
+
+  /* ── DOMAIN PAGES (shared) ───────────────────────────────── */
+  .domain-nav {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+  .domain-header {
+    padding: 30px 20px 20px;
+  }
+  .domain-header h1 { font-size: 2rem; }
+  .domain-header .subtitle { font-size: 1rem; }
+
+  .curated-section,
+  .everything-section { padding: 20px 16px 40px; }
+
+  .curated-grid { grid-template-columns: 1fr; }
+  .skill-tool-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .skill-card, .tool-card { padding: 14px 12px; }
+
+  /* ── ABOUT PAGE ──────────────────────────────────────────── */
+  .about-hero {
+    flex-direction: column;
+    align-items: center;
+    height: auto !important;
+    min-height: auto;
+    padding: 80px 20px 40px;
+    gap: 0;
+  }
+  .about-photo { width: 140px; height: 140px; }
+  .about-name { font-size: 2rem; margin-top: 16px; }
+  
+  .sticky-note {
+    position: relative !important;
+    top: auto !important; left: auto !important; right: auto !important;
+    transform: rotate(-1deg) !important;
+    width: calc(100% - 40px) !important;
+    max-width: 340px;
+    margin: 16px auto 0;
+  }
+  .sticky-note:nth-child(even) { transform: rotate(1deg) !important; }
+  .sticky-note .note-desc { max-height: 200px; opacity: 1; }
+
+  .scroll-prompt { display: none; } /* hidden because scroll is natural */
+
+  .about-details { padding: 30px 20px; }
+  .manifesto-block h2 { font-size: 1.6rem; }
+  .timeline-container { padding-left: 20px; }
+  .skills-education-block {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  /* ── CONTACT PAGE ────────────────────────────────────────── */
+  .contact-main { padding: 0 16px 60px; }
+  .contact-form .contact-grid { grid-template-columns: 1fr; }
+
+  /* ── NODE size override ── */
+  .node-text { font-size: 12px; }
+  .node-sub  { font-size: 10px; }
 }
+
 
 /* ============================================================
    ABOUT PAGE STYLES
@@ -1973,7 +2108,14 @@ a, button, input, select, textarea, .orbit-media, .scatter-item, .node-inner {
     max-height: 250px;
     opacity: 1;
   }
+  .about-details {
+    padding: 40px 20px;
+  }
+  .manifesto-block h2 {
+    font-size: 2rem;
+  }
   .skills-education-block {
     grid-template-columns: 1fr;
+    padding: 20px;
   }
 }

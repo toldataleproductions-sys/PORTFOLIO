@@ -319,26 +319,36 @@ function positionNodes() {
   const W  = window.innerWidth;
   const H  = window.innerHeight;
 
-  /* Photo centre is at left:22% — so photo left edge ≈ 22%W - 80px.
-     Place node column so its right edge has ~20px gap from photo left. */
-  const nodeW    = 110;                             // node element width (px)
-  const photoLX  = W * 0.22 - 80;                  // photo left edge
-  const colRight = photoLX - 20;                    // column right edge
-  const colLeft  = Math.max(6, colRight - nodeW);   // column left edge
-
-  /* 4 nodes, ~88px tall each, 10px gap → total ≈ 382px, centred on H/2 */
-  const gap      = 10;
-  const nodeH    = 88;
-  const total    = 4 * nodeH + 3 * gap;
-  const startY   = H / 2 - total / 2;
-
   const ids = ['nodeVideo', 'nodeDesign', 'nodePhoto', 'nodeFilm'];
-  ids.forEach((id, i) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.style.left = colLeft + 'px';
-    el.style.top  = (startY + i * (nodeH + gap)) + 'px';
-  });
+
+  if (W < 768) {
+    // Mobile layout: let CSS Flex/Grid handle it entirely
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.left = '';
+        el.style.top  = '';
+      }
+    });
+  } else {
+    // Desktop layout: left column
+    const nodeW    = 110;
+    const photoLX  = W * 0.22 - 80;
+    const colRight = photoLX - 20;
+    const colLeft  = Math.max(6, colRight - nodeW);
+
+    const gap      = 10;
+    const nodeH    = 88;
+    const total    = 4 * nodeH + 3 * gap;
+    const startY   = H / 2 - total / 2;
+
+    ids.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.left = colLeft + 'px';
+      el.style.top  = (startY + i * (nodeH + gap)) + 'px';
+    });
+  }
 
   if (window._redrawStrings) window._redrawStrings();
 }
